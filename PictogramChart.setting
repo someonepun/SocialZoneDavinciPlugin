@@ -1,0 +1,293 @@
+{
+	Tools = ordered() {
+		PictogramChart = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "PG_In",
+					Source = "Input",
+					Name = "Input",
+				},
+				Progress = InstanceInput {
+					SourceOp = "PG_FillMerge",
+					Source = "Progress",
+					Name = "Progress (animate me)",
+					Default = 1,
+				},
+				FillAmount = InstanceInput {
+					SourceOp = "PG_FillMerge",
+					Source = "FillAmount",
+					Name = "Fill Amount",
+					Default = 0.7,
+				},
+				Units = InstanceInput {
+					SourceOp = "PG_FillMerge",
+					Source = "Units",
+					Name = "Icon Count",
+					Default = 5,
+				},
+				GhostOpacity = InstanceInput {
+					SourceOp = "PG_FillMerge",
+					Source = "GhostOpacity",
+					Name = "Ghost Opacity",
+					Default = 0.25,
+				},
+				ShowCounter = InstanceInput {
+					SourceOp = "PG_CounterMerge",
+					Source = "ShowCounter",
+					Name = "Show Counter",
+					Default = 1,
+				},
+				CounterSize = InstanceInput {
+					SourceOp = "PG_Counter",
+					Source = "Size",
+					Name = "Counter Size",
+					Default = 0.09,
+				},
+				CounterPos = InstanceInput {
+					SourceOp = "PG_Counter",
+					Source = "Center",
+					Name = "Counter Position",
+				},
+				CounterR = InstanceInput {
+					SourceOp = "PG_Counter",
+					Source = "Red1",
+					Name = "Counter Color",
+					ControlGroup = 8,
+					Default = 1,
+				},
+				CounterG = InstanceInput {
+					SourceOp = "PG_Counter",
+					Source = "Green1",
+					ControlGroup = 8,
+					Default = 1,
+				},
+				CounterB = InstanceInput {
+					SourceOp = "PG_Counter",
+					Source = "Blue1",
+					ControlGroup = 8,
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "PG_CounterMerge",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PG_In = Transform {
+					Inputs = {},
+					ViewInfo = OperatorInfo { Pos = { -770, -66 } },
+				},
+				PG_Canvas = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1 },
+						Width = Input { Value = 1080 },
+						Height = Input { Value = 1920 },
+						TopLeftRed = Input { Value = 0 },
+						TopLeftGreen = Input { Value = 0 },
+						TopLeftBlue = Input { Value = 0 },
+						TopLeftAlpha = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -770, 0 } },
+				},
+				PG_Copy1 = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PG_In", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.09 } },
+						Size = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -660, -66 } },
+				},
+				PG_Copy2 = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PG_In", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.28 } },
+						Size = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, -66 } },
+				},
+				PG_Copy3 = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PG_In", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.47 } },
+						Size = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -440, -66 } },
+				},
+				PG_Copy4 = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PG_In", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.66 } },
+						Size = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, -66 } },
+				},
+				PG_Copy5 = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PG_In", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.85 } },
+						Size = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -220, -66 } },
+				},
+				PG_Stack1 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Canvas", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Copy1", Source = "Output" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -660, 0 } },
+				},
+				PG_Stack2 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Stack1", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Copy2", Source = "Output" },
+						Blend = Input { Expression = "iif(PG_FillMerge.Units >= 2, 1, 0)" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, 0 } },
+				},
+				PG_Stack3 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Stack2", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Copy3", Source = "Output" },
+						Blend = Input { Expression = "iif(PG_FillMerge.Units >= 3, 1, 0)" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -440, 0 } },
+				},
+				PG_Stack4 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Stack3", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Copy4", Source = "Output" },
+						Blend = Input { Expression = "iif(PG_FillMerge.Units >= 4, 1, 0)" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, 0 } },
+				},
+				PG_Stack5 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Stack4", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Copy5", Source = "Output" },
+						Blend = Input { Expression = "iif(PG_FillMerge.Units >= 5, 1, 0)" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -220, 0 } },
+				},
+				PG_GhostMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_Canvas", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Stack5", Source = "Output" },
+						Blend = Input { Expression = "PG_FillMerge.GhostOpacity" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -110, 0 } },
+				},
+				PG_FillRect = RectangleMask {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" } },
+						UseFrameFormatSettings = Input { Value = 1 },
+						MaskWidth = Input { Value = 1080 },
+						MaskHeight = Input { Value = 1920 },
+						PixelAspect = Input { Value = { 1, 1 } },
+						ClippingMode = Input { Value = FuID { "None" } },
+						Center = Input { Expression = "Point(0.5, (PG_FillMerge.Units*0.19 - 0.01)*PG_FillMerge.FillAmount*PG_FillMerge.Progress/2)" },
+						Width = Input { Value = 1 },
+						Height = Input { Expression = "(PG_FillMerge.Units*0.19 - 0.01)*PG_FillMerge.FillAmount*PG_FillMerge.Progress" },
+					},
+					ViewInfo = OperatorInfo { Pos = { -110, -66 } },
+				},
+				PG_FillMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_GhostMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Stack5", Source = "Output" },
+						EffectMask = Input { SourceOp = "PG_FillRect", Source = "Mask" },
+						Progress = Input { Value = 1 },
+						FillAmount = Input { Value = 0.7 },
+						Units = Input { Value = 5 },
+						GhostOpacity = Input { Value = 0.25 },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					UserControls = ordered() {
+						Progress = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Progress (animate me)",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 1,
+							ICS_ControlPage = "Controls",
+						},
+						FillAmount = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Fill Amount",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 0.7,
+							ICS_ControlPage = "Controls",
+						},
+						Units = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Icon Count",
+							INP_Integer = true,
+							INP_MinScale = 1,
+							INP_MaxScale = 5,
+							INP_Default = 5,
+							ICS_ControlPage = "Controls",
+						},
+						GhostOpacity = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Ghost Opacity",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 0.25,
+							ICS_ControlPage = "Controls",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+				},
+				PG_Counter = TextPlus {
+					Inputs = {
+						GlobalOut = Input { Value = 119 },
+						UseFrameFormatSettings = Input { Value = 1 },
+						Width = Input { Value = 1080 },
+						Height = Input { Value = 1920 },
+						Center = Input { Value = { 0.75, 0.5 } },
+						StyledText = Input { Expression = "floor(PG_FillMerge.FillAmount*PG_FillMerge.Progress*100 + 0.5)..'%'" },
+						Font = Input { Value = "Open Sans" },
+						Style = Input { Value = "Bold" },
+						Size = Input { Value = 0.09 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, -66 } },
+				},
+				PG_CounterMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PG_FillMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "PG_Counter", Source = "Output" },
+						Blend = Input { Expression = "ShowCounter" },
+						ShowCounter = Input { Value = 1 },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					UserControls = ordered() {
+						ShowCounter = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "CheckboxControl",
+							LINKS_Name = "Show Counter",
+							INP_Integer = true,
+							INP_Default = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "PictogramChart",
+}

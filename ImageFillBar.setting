@@ -1,0 +1,192 @@
+{
+	Tools = ordered() {
+		ImageFillBar = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "IFB_In",
+					Source = "Input",
+					Name = "Input",
+				},
+				Progress = InstanceInput {
+					SourceOp = "IFB_FillMerge",
+					Source = "Progress",
+					Name = "Progress (animate me)",
+					Default = 1,
+				},
+				FillAmount = InstanceInput {
+					SourceOp = "IFB_FillMerge",
+					Source = "FillAmount",
+					Name = "Fill Amount",
+					Default = 0.7,
+				},
+				GhostOpacity = InstanceInput {
+					SourceOp = "IFB_FillMerge",
+					Source = "GhostOpacity",
+					Name = "Ghost Opacity",
+					Default = 0.25,
+				},
+				ShowCounter = InstanceInput {
+					SourceOp = "IFB_CounterMerge",
+					Source = "ShowCounter",
+					Name = "Show Counter",
+					Default = 1,
+				},
+				CounterSize = InstanceInput {
+					SourceOp = "IFB_Counter",
+					Source = "Size",
+					Name = "Counter Size",
+					Default = 0.09,
+				},
+				CounterPos = InstanceInput {
+					SourceOp = "IFB_Counter",
+					Source = "Center",
+					Name = "Counter Position",
+				},
+				CounterR = InstanceInput {
+					SourceOp = "IFB_Counter",
+					Source = "Red1",
+					Name = "Counter Color",
+					ControlGroup = 8,
+					Default = 1,
+				},
+				CounterG = InstanceInput {
+					SourceOp = "IFB_Counter",
+					Source = "Green1",
+					ControlGroup = 8,
+					Default = 1,
+				},
+				CounterB = InstanceInput {
+					SourceOp = "IFB_Counter",
+					Source = "Blue1",
+					ControlGroup = 8,
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "IFB_CounterMerge",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				IFB_In = Transform {
+					Inputs = {},
+					ViewInfo = OperatorInfo { Pos = { -550, -66 } },
+				},
+				IFB_Canvas = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1 },
+						Width = Input { Value = 1080 },
+						Height = Input { Value = 1920 },
+						TopLeftRed = Input { Value = 0 },
+						TopLeftGreen = Input { Value = 0 },
+						TopLeftBlue = Input { Value = 0 },
+						TopLeftAlpha = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -550, 0 } },
+				},
+				IFB_GhostMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "IFB_Canvas", Source = "Output" },
+						Foreground = Input { SourceOp = "IFB_In", Source = "Output" },
+						Blend = Input { Expression = "IFB_FillMerge.GhostOpacity" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -440, 0 } },
+				},
+				IFB_FillRect = RectangleMask {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" } },
+						UseFrameFormatSettings = Input { Value = 1 },
+						MaskWidth = Input { Value = 1080 },
+						MaskHeight = Input { Value = 1920 },
+						PixelAspect = Input { Value = { 1, 1 } },
+						ClippingMode = Input { Value = FuID { "None" } },
+						Center = Input { Expression = "Point(0.5, IFB_FillMerge.FillAmount*IFB_FillMerge.Progress/2)" },
+						Width = Input { Value = 1 },
+						Height = Input { Expression = "IFB_FillMerge.FillAmount*IFB_FillMerge.Progress" },
+					},
+					ViewInfo = OperatorInfo { Pos = { -440, -66 } },
+				},
+				IFB_FillMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "IFB_GhostMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "IFB_In", Source = "Output" },
+						EffectMask = Input { SourceOp = "IFB_FillRect", Source = "Mask" },
+						Progress = Input { Value = 1 },
+						FillAmount = Input { Value = 0.7 },
+						GhostOpacity = Input { Value = 0.25 },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					UserControls = ordered() {
+						Progress = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Progress (animate me)",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 1,
+							ICS_ControlPage = "Controls",
+						},
+						FillAmount = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Fill Amount",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 0.7,
+							ICS_ControlPage = "Controls",
+						},
+						GhostOpacity = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							LINKS_Name = "Ghost Opacity",
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							INP_Default = 0.25,
+							ICS_ControlPage = "Controls",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, 0 } },
+				},
+				IFB_Counter = TextPlus {
+					Inputs = {
+						GlobalOut = Input { Value = 119 },
+						UseFrameFormatSettings = Input { Value = 1 },
+						Width = Input { Value = 1080 },
+						Height = Input { Value = 1920 },
+						Center = Input { Value = { 0.5, 0.88 } },
+						StyledText = Input { Expression = "floor(IFB_FillMerge.FillAmount*IFB_FillMerge.Progress*100 + 0.5)..'%'" },
+						Font = Input { Value = "Open Sans" },
+						Style = Input { Value = "Bold" },
+						Size = Input { Value = 0.09 },
+					},
+					ViewInfo = OperatorInfo { Pos = { -330, -66 } },
+				},
+				IFB_CounterMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "IFB_FillMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "IFB_Counter", Source = "Output" },
+						Blend = Input { Expression = "ShowCounter" },
+						ShowCounter = Input { Value = 1 },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+					UserControls = ordered() {
+						ShowCounter = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "CheckboxControl",
+							LINKS_Name = "Show Counter",
+							INP_Integer = true,
+							INP_Default = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { -220, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "ImageFillBar",
+}

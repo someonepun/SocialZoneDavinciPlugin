@@ -1,0 +1,32 @@
+VisibleZone - Safe Zones Plugin for Davinci Resolve
+Nina Digital
+A plugin (.drfx) for DaVinci Resolve that shows you, in real time, where you can place text, faces, and key elements without TikTok, Instagram Reels, or YouTube Shorts' interface covering them up.
+
+No more saving loose PNGs and dragging them into every project. Install the plugin once, drag it onto an Adjustment Layer, and you're set.
+
+WHAT'S INCLUDED
+- Safe zone — the exact rectangle where your content never gets cropped, with an option per platform (TikTok, IG Reels, YouTube Shorts)
+
+- Real interface icons — simulates the like, comment, and share buttons overlaid, so you see exactly how your video will look in the app
+
+- Grid — a grid with adjustable rows and columns, for precise framing and alignment
+
+Each layer can be turned on and off separately, and you can adjust the opacity of each one so it doesn't get in your way while editing.
+
+COMPATIBILITY
+- Mac and Windows
+
+- DaVinci Resolve, free and Studio
+
+- 1-step install: double-click and it shows up in your Effects panel
+
+WHAT YOU GET WHEN YOU BUY
+- The plugin file (.drfx)
+
+- Installation and usage PDF
+
+- Future plugin updates included
+
+WHO IT'S FOR
+Editors who already cut reels and shorts in DaVinci Resolve, and creators who are just starting out and want to stop guessing where the text should go.
+
